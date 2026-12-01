@@ -1,0 +1,369 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "1. Scan the code with your phone, or open this address in a browser on the same network:": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Scannez le code avec votre téléphone, ou ouvrez cette adresse dans un navigateur sur le même réseau :"
+          }
+        }
+      }
+    },
+    "2. Pick your WireGuard .conf file and press Send.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Choisissez votre fichier WireGuard .conf et appuyez sur Envoyer."
+          }
+        }
+      }
+    },
+    "Add a VPN profile": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un profil VPN"
+          }
+        }
+      }
+    },
+    "Add a WireGuard .conf file from your phone or computer.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez un fichier WireGuard .conf depuis votre téléphone ou votre ordinateur."
+          }
+        }
+      }
+    },
+    "Add a profile": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un profil"
+          }
+        }
+      }
+    },
+    "Added to your Apple TV.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté à votre Apple TV."
+          }
+        }
+      }
+    },
+    "Connected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté"
+          }
+        }
+      }
+    },
+    "Connecting…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion…"
+          }
+        }
+      }
+    },
+    "Could not save the profile securely (%@).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’enregistrer le profil de façon sécurisée (%@)."
+          }
+        }
+      }
+    },
+    "Could not start the import page: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de démarrer la page d’import : %@"
+          }
+        }
+      }
+    },
+    "Could not start the tunnel: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de démarrer le tunnel : %@"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Delete %@?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer %@ ?"
+          }
+        }
+      }
+    },
+    "Disconnected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnecté"
+          }
+        }
+      }
+    },
+    "Disconnecting…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déconnexion…"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        }
+      }
+    },
+    "Error": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreur"
+          }
+        }
+      }
+    },
+    "File too large": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier trop volumineux"
+          }
+        }
+      }
+    },
+    "Invalid": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalide"
+          }
+        }
+      }
+    },
+    "Invalid WireGuard file: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichier WireGuard invalide : %@"
+          }
+        }
+      }
+    },
+    "Invalid configuration: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Configuration invalide : %@"
+          }
+        }
+      }
+    },
+    "Keep this screen open until the file arrives.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez cet écran ouvert jusqu’à l’arrivée du fichier."
+          }
+        }
+      }
+    },
+    "No VPN profile": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun profil VPN"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "OpenVPN (.ovpn) files are not supported yet. Use a WireGuard (.conf) file.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les fichiers OpenVPN (.ovpn) ne sont pas encore pris en charge. Utilisez un fichier WireGuard (.conf)."
+          }
+        }
+      }
+    },
+    "Reconnecting…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnexion…"
+          }
+        }
+      }
+    },
+    "Select a profile to connect or disconnect. Press and hold to delete it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un profil pour vous connecter ou vous déconnecter. Maintenez appuyé pour le supprimer."
+          }
+        }
+      }
+    },
+    "TVGuard": {
+      "shouldTranslate": false
+    },
+    "The Apple TV is not connected to a local network.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’Apple TV n’est connectée à aucun réseau local."
+          }
+        }
+      }
+    },
+    "The VPN profile has no configuration.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le profil VPN n’a pas de configuration."
+          }
+        }
+      }
+    },
+    "The file is empty.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier est vide."
+          }
+        }
+      }
+    },
+    "The file is not text.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fichier n’est pas un fichier texte."
+          }
+        }
+      }
+    },
+    "This VPN protocol is not supported yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce protocole VPN n’est pas encore pris en charge."
+          }
+        }
+      }
+    },
+    "This doesn't look like a WireGuard (.conf) or OpenVPN (.ovpn) file.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier ne ressemble pas à un fichier WireGuard (.conf) ou OpenVPN (.ovpn)."
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inconnu"
+          }
+        }
+      }
+    },
+    "this profile": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ce profil"
+          }
+        }
+      }
+    },
+    "✓ %@ added": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ %@ ajouté"
+          }
+        }
+      }
+    }
+  }
+}

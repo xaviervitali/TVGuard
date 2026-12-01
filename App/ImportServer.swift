@@ -63,7 +63,7 @@ final class ImportServer: @unchecked Sendable {
                     return
                 }
                 if request.contentLength > Self.maxBody {
-                    self.send(conn, status: "413 Payload Too Large", body: "File too large")
+                    self.send(conn, status: "413 Payload Too Large", body: String(localized: "File too large"))
                     return
                 }
             }
@@ -84,7 +84,7 @@ final class ImportServer: @unchecked Sendable {
             let rawName = request.headers["x-file-name"] ?? "VPN.conf"
             let name = rawName.removingPercentEncoding ?? rawName
             guard let text = String(data: request.body.prefix(request.contentLength), encoding: .utf8) else {
-                send(conn, status: "400 Bad Request", body: "The file is not text.")
+                send(conn, status: "400 Bad Request", body: String(localized: "The file is not text."))
                 return
             }
             Task { @MainActor in
@@ -93,7 +93,7 @@ final class ImportServer: @unchecked Sendable {
                     if let failure {
                         self.send(conn, status: "422 Unprocessable Entity", body: failure)
                     } else {
-                        self.send(conn, status: "200 OK", body: "Added to your Apple TV.")
+                        self.send(conn, status: "200 OK", body: String(localized: "Added to your Apple TV."))
                     }
                 }
             }
@@ -160,31 +160,37 @@ final class ImportServer: @unchecked Sendable {
     <header>
       <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9a2 2 0 0 1 4 0v2"/></svg></div>
       <h1>TVGuard</h1>
-      <p>Send a VPN profile to your Apple TV</p>
+      <p data-i18n="sub">Send a VPN profile to your Apple TV</p>
     </header>
     <div class="card">
       <div class="drop" id="drop">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        <strong>Choose .conf files</strong>
-        <span>or drop them here</span>
+        <strong data-i18n="choose">Choose .conf files</strong>
+        <span data-i18n="drop">or drop them here</span>
         <input id="f" type="file" multiple accept=".conf,.ovpn,text/plain">
       </div>
       <ul id="files"></ul>
       <details>
-        <summary>Paste a configuration instead</summary>
-        <label for="n">Profile name</label><input id="n" type="text" value="My VPN" autocomplete="off">
-        <label for="t">Configuration</label><textarea id="t" spellcheck="false" autocapitalize="off" placeholder="[Interface]&#10;PrivateKey = ...&#10;Address = ...&#10;&#10;[Peer]&#10;PublicKey = ...&#10;Endpoint = ..."></textarea>
+        <summary data-i18n="paste">Paste a configuration instead</summary>
+        <label for="n" data-i18n="name">Profile name</label><input id="n" type="text" autocomplete="off">
+        <label for="t" data-i18n="config">Configuration</label><textarea id="t" spellcheck="false" autocapitalize="off" placeholder="[Interface]&#10;PrivateKey = ...&#10;Address = ...&#10;&#10;[Peer]&#10;PublicKey = ...&#10;Endpoint = ..."></textarea>
       </details>
-      <button id="go">Send to Apple TV</button>
+      <button id="go" data-i18n="send">Send to Apple TV</button>
       <ul id="out"></ul>
     </div>
-    <footer>Keep the import screen open on your TV while sending.</footer>
+    <footer data-i18n="keep">Keep the import screen open on your TV while sending.</footer>
     </main>
     <script>
+    const FR={sub:'Envoyez un profil VPN sur votre Apple TV',choose:'Choisir des fichiers .conf',drop:'ou déposez-les ici',paste:'Coller une configuration',name:'Nom du profil',config:'Configuration',send:'Envoyer sur l’Apple TV',keep:'Laissez l’écran d’import ouvert sur la TV pendant l’envoi.',sending:'Envoi...',nothing:'Rien à envoyer',nothingMsg:'choisissez un fichier ou collez une configuration',unreachable:'Apple TV injoignable',myvpn:'Mon VPN'};
+    const EN={sending:'Sending...',nothing:'Nothing to send',nothingMsg:'choose a file or paste a configuration',unreachable:'Apple TV unreachable',myvpn:'My VPN'};
+    const L=(navigator.language||'').toLowerCase().startsWith('fr')?FR:{};
+    const tr=k=>L[k]||EN[k]||document.querySelector('[data-i18n="'+k+'"]').textContent;
+    if(L===FR){document.documentElement.lang='fr';document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;if(FR[k])e.textContent=FR[k]})}
     const $=id=>document.getElementById(id);
     const out=$('out'),input=$('f'),drop=$('drop'),go=$('go');
     function line(ok,name,msg){const li=document.createElement('li');li.className=ok?'ok':'err';const b=document.createElement('b');b.textContent=ok?'OK':'!';const s=document.createElement('span');s.textContent=name+' - '+msg;li.append(b,s);out.appendChild(li)}
     function showFiles(){const ul=$('files');ul.textContent='';for(const f of input.files){const li=document.createElement('li');li.textContent=f.name;ul.appendChild(li)}}
+    $('n').value=tr('myvpn');
     input.onchange=showFiles;
     ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,()=>drop.classList.add('over')));
     ['dragleave','drop'].forEach(e=>drop.addEventListener(e,()=>drop.classList.remove('over')));
@@ -192,15 +198,15 @@ final class ImportServer: @unchecked Sendable {
       try{
         const r=await fetch('/upload',{method:'POST',headers:{'X-File-Name':encodeURIComponent(name),'Content-Type':'text/plain'},body:text});
         line(r.ok,name,await r.text());
-      }catch(e){line(false,name,'Apple TV unreachable')}
+      }catch(e){line(false,name,tr('unreachable'))}
     }
     go.onclick=async()=>{
       const t=$('t').value.trim();
-      if(!input.files.length&&!t){line(false,'Nothing to send','choose a file or paste a configuration');return}
-      out.textContent='';go.disabled=true;go.textContent='Sending...';
+      if(!input.files.length&&!t){line(false,tr('nothing'),tr('nothingMsg'));return}
+      out.textContent='';go.disabled=true;go.textContent=tr('sending');
       for(const file of input.files){await send(file.name,await file.text())}
       if(t){await send(($('n').value||'VPN')+'.conf',t)}
-      go.disabled=false;go.textContent='Send to Apple TV';
+      go.disabled=false;go.textContent=tr('send');
     };
     </script></body></html>
     """

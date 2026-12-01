@@ -11,6 +11,9 @@ final class TunnelsModel {
     private(set) var statusTick = 0
     var lastError: String?
 
+    /// Set with the `-TVGuardDemo` launch argument: fake profiles for App Store screenshots.
+    let demoProfiles: [DemoProfile]? = ProcessInfo.processInfo.arguments.contains("-TVGuardDemo") ? DemoProfile.samples : nil
+
     private var observer: NSObjectProtocol?
 
     init() {
@@ -35,9 +38,15 @@ final class TunnelsModel {
     func add(_ config: ImportedConfig) async throws {
         let manager = NETunnelProviderManager()
         manager.localizedDescription = uniqueName(config.name)
-        manager.protocolConfiguration = NETunnelProviderProtocol(imported: config, serverAddress: config.serverDescription)
+        let proto = try NETunnelProviderProtocol(imported: config, serverAddress: config.serverDescription)
+        manager.protocolConfiguration = proto
         manager.isEnabled = true
-        try await manager.saveToPreferences()
+        do {
+            try await manager.saveToPreferences()
+        } catch {
+            proto.deleteStoredConfig()
+            throw error
+        }
         await reload()
     }
 
@@ -45,6 +54,7 @@ final class TunnelsModel {
         manager.connection.stopVPNTunnel()
         do {
             try await manager.removeFromPreferences()
+            (manager.protocolConfiguration as? NETunnelProviderProtocol)?.deleteStoredConfig()
         } catch {
             lastError = error.localizedDescription
         }
@@ -80,16 +90,30 @@ final class TunnelsModel {
     }
 }
 
+struct DemoProfile: Identifiable {
+    let id = UUID()
+    let name: String
+    let server: String
+    let status: NEVPNStatus
+
+    static let samples = [
+        DemoProfile(name: "Home", server: "vpn.example.net:51820", status: .connected),
+        DemoProfile(name: "Paris", server: "fr-par.example.com:51820", status: .disconnected),
+        DemoProfile(name: "New York", server: "us-nyc.example.com:51820", status: .disconnected),
+        DemoProfile(name: "Tokyo", server: "jp-tyo.example.com:51820", status: .disconnected),
+    ]
+}
+
 extension NEVPNStatus {
     var label: String {
         switch self {
-        case .connected: return "Connected"
-        case .connecting: return "Connecting…"
-        case .disconnecting: return "Disconnecting…"
-        case .reasserting: return "Reconnecting…"
-        case .disconnected: return "Disconnected"
-        case .invalid: return "Invalid"
-        @unknown default: return "Unknown"
+        case .connected: return String(localized: "Connected")
+        case .connecting: return String(localized: "Connecting…")
+        case .disconnecting: return String(localized: "Disconnecting…")
+        case .reasserting: return String(localized: "Reconnecting…")
+        case .disconnected: return String(localized: "Disconnected")
+        case .invalid: return String(localized: "Invalid")
+        @unknown default: return String(localized: "Unknown")
         }
     }
 

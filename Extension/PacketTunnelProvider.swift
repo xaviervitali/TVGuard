@@ -13,10 +13,10 @@ enum TunnelError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingConfiguration: return "The VPN profile has no configuration."
-        case .unsupportedProtocol: return "This VPN protocol is not supported yet."
-        case .invalidConfiguration(let reason): return "Invalid configuration: \(reason)"
-        case .adapter(let reason): return "Could not start the tunnel: \(reason)"
+        case .missingConfiguration: return String(localized: "The VPN profile has no configuration.")
+        case .unsupportedProtocol: return String(localized: "This VPN protocol is not supported yet.")
+        case .invalidConfiguration(let reason): return String(localized: "Invalid configuration: \(reason)")
+        case .adapter(let reason): return String(localized: "Could not start the tunnel: \(reason)")
         }
     }
 }

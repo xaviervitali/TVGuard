@@ -12,7 +12,8 @@ enum VPNKind: String, Codable {
 enum ProviderKeys {
     /// Protocol of the stored configuration (`VPNKind.rawValue`).
     static let kind = "kind"
-    /// Raw configuration file contents (wg-quick `.conf` or `.ovpn`).
+    /// Legacy (pre-Keychain) raw configuration text. New profiles store it in the Keychain
+    /// and keep only a persistent reference in `passwordReference`.
     static let config = "config"
 }
 
@@ -25,13 +26,13 @@ enum ImportError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .empty:
-            return "The file is empty."
+            return String(localized: "The file is empty.")
         case .openVPNNotSupportedYet:
-            return "OpenVPN (.ovpn) files are not supported yet. Use a WireGuard (.conf) file."
+            return String(localized: "OpenVPN (.ovpn) files are not supported yet. Use a WireGuard (.conf) file.")
         case .unknownFormat:
-            return "This doesn't look like a WireGuard (.conf) or OpenVPN (.ovpn) file."
+            return String(localized: "This doesn't look like a WireGuard (.conf) or OpenVPN (.ovpn) file.")
         case .invalidWireGuard(let reason):
-            return "Invalid WireGuard file: \(reason)"
+            return String(localized: "Invalid WireGuard file: \(reason)")
         }
     }
 }
@@ -73,13 +74,12 @@ struct ImportedConfig {
 extension NETunnelProviderProtocol {
     static let extensionBundleID = "com.xaviervitali.TVGuard.PacketTunnel"
 
-    convenience init(imported: ImportedConfig, serverAddress: String) {
+    /// Builds a protocol for `imported`, storing its text in the Keychain.
+    convenience init(imported: ImportedConfig, serverAddress: String) throws {
         self.init()
         providerBundleIdentifier = Self.extensionBundleID
-        providerConfiguration = [
-            ProviderKeys.kind: imported.kind.rawValue,
-            ProviderKeys.config: imported.text,
-        ]
+        providerConfiguration = [ProviderKeys.kind: imported.kind.rawValue]
+        passwordReference = try Keychain.save(imported.text)
         self.serverAddress = serverAddress
     }
 
@@ -88,7 +88,13 @@ extension NETunnelProviderProtocol {
     }
 
     var storedConfig: String? {
-        providerConfiguration?[ProviderKeys.config] as? String
+        if let reference = passwordReference { return Keychain.load(reference) }
+        return providerConfiguration?[ProviderKeys.config] as? String
+    }
+
+    /// Removes the Keychain item holding this profile's configuration.
+    func deleteStoredConfig() {
+        if let reference = passwordReference { Keychain.delete(reference) }
     }
 }
 

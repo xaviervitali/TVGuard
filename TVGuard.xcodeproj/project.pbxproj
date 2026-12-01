@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		0208D3449FCE5AA1E14BF917 /* ImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF71F8FF13E82648AC3DC49 /* ImportView.swift */; };
+		200EAAB91E9E37F25186040F /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F21F6C8C43304FD6008E6CD /* Keychain.swift */; };
+		26E732348E4D8A32E5FA648F /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 211A24142232BE904D6D7C90 /* InfoPlist.xcstrings */; };
 		3C249B5BC6BF3C385B837F31 /* TVGuardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FDE9D7DA22A5594ACD1369A /* TVGuardApp.swift */; };
 		3D58C53D624C30AB09E50C44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8B84067EF55902C2ABA3B2B8 /* Assets.xcassets */; };
 		445CA5709AD87BDC492388E5 /* String+ArrayConversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECA5691BE8E48F79E1528D4 /* String+ArrayConversion.swift */; };
@@ -15,12 +17,15 @@
 		5777A5147EC712E302B266AE /* VPNProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A60EC0224FDA1A2ED7AE8A /* VPNProfile.swift */; };
 		5B04D3A8B7A59083BD03F77A /* TunnelConfiguration+WgQuickConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41153A86F6C838FB2FA0AC68 /* TunnelConfiguration+WgQuickConfig.swift */; };
 		65F040EAA7FE3DA7D6EF71FE /* VPNProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A60EC0224FDA1A2ED7AE8A /* VPNProfile.swift */; };
+		72B56AE12D4D21373E2A49F3 /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F21F6C8C43304FD6008E6CD /* Keychain.swift */; };
 		8562ED1839A2DF093FAD188A /* TunnelsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA42552B2DEA674BEB57E19A /* TunnelsModel.swift */; };
 		9391887C8837F6ACF7DA3D3F /* WireGuardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4147BB891D3CA8EF741502DD /* WireGuardKit */; };
 		97E67342D109AAE0EA996C21 /* WireGuardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 521F3F71A348FA65F90C4DD6 /* WireGuardKit */; };
 		A32529CB2CE7D236AF4F3BB5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35717A41F0FF5E43ED3FD127 /* ContentView.swift */; };
 		BB67C1B5E30ECBCA8BEDA8F4 /* ImportServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354EA9CB8044872FA8FAF0A3 /* ImportServer.swift */; };
 		CB471EDB4823820418A1AF59 /* String+ArrayConversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECA5691BE8E48F79E1528D4 /* String+ArrayConversion.swift */; };
+		D3763733F027396B742BCD98 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 82762734BA1961D33B22C907 /* Localizable.xcstrings */; };
+		D5A9DE5336FB5832E13370CA /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 82762734BA1961D33B22C907 /* Localizable.xcstrings */; };
 		E9C94E320FD097EB4CE7298E /* PacketTunnel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7E36593DF4C5C35C93E406F1 /* PacketTunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F38B2045733BA0CC3E3A91AB /* (null) in Resources */ = {isa = PBXBuildFile; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		FB2509796652DB300A8A0D60 /* TunnelConfiguration+WgQuickConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41153A86F6C838FB2FA0AC68 /* TunnelConfiguration+WgQuickConfig.swift */; };
@@ -66,6 +71,7 @@
 
 /* Begin PBXFileReference section */
 		1FDE9D7DA22A5594ACD1369A /* TVGuardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVGuardApp.swift; sourceTree = "<group>"; };
+		211A24142232BE904D6D7C90 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		29F4F2E06CFF4982A067D31A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		354EA9CB8044872FA8FAF0A3 /* ImportServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportServer.swift; sourceTree = "<group>"; };
 		35717A41F0FF5E43ED3FD127 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -76,8 +82,10 @@
 		77AA90871F6AAA85E114F61D /* wireguard-apple */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "wireguard-apple"; path = "Vendor/wireguard-apple"; sourceTree = SOURCE_ROOT; };
 		7E36593DF4C5C35C93E406F1 /* PacketTunnel.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PacketTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7EFF5A04B8042039686AC66B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		82762734BA1961D33B22C907 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		8B84067EF55902C2ABA3B2B8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9AF71F8FF13E82648AC3DC49 /* ImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportView.swift; sourceTree = "<group>"; };
+		9F21F6C8C43304FD6008E6CD /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
 		A37C3DFD94D82D20A7970A7C /* PacketTunnel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PacketTunnel.entitlements; sourceTree = "<group>"; };
 		AA42552B2DEA674BEB57E19A /* TunnelsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelsModel.swift; sourceTree = "<group>"; };
 		B4FE41D123819AE669CF4086 /* TVGuard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TVGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -134,6 +142,8 @@
 		C3EE8AECEF8101B726D0AEA9 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				9F21F6C8C43304FD6008E6CD /* Keychain.swift */,
+				82762734BA1961D33B22C907 /* Localizable.xcstrings */,
 				4ECA5691BE8E48F79E1528D4 /* String+ArrayConversion.swift */,
 				41153A86F6C838FB2FA0AC68 /* TunnelConfiguration+WgQuickConfig.swift */,
 				62A60EC0224FDA1A2ED7AE8A /* VPNProfile.swift */,
@@ -160,6 +170,7 @@
 				354EA9CB8044872FA8FAF0A3 /* ImportServer.swift */,
 				9AF71F8FF13E82648AC3DC49 /* ImportView.swift */,
 				7EFF5A04B8042039686AC66B /* Info.plist */,
+				211A24142232BE904D6D7C90 /* InfoPlist.xcstrings */,
 				AA42552B2DEA674BEB57E19A /* TunnelsModel.swift */,
 				3676AFEA7770BB9445287077 /* TVGuard.entitlements */,
 				1FDE9D7DA22A5594ACD1369A /* TVGuardApp.swift */,
@@ -195,6 +206,7 @@
 			buildConfigurationList = 4A103865C5068D52712A9330 /* Build configuration list for PBXNativeTarget "PacketTunnel" */;
 			buildPhases = (
 				7B89E7947BBCC83CE44E3BF5 /* Sources */,
+				72CF70CD3D203826A2AA821A /* Resources */,
 				E9544576E0C204A56A3DCACF /* Frameworks */,
 			);
 			buildRules = (
@@ -262,6 +274,7 @@
 			knownRegions = (
 				Base,
 				en,
+				fr,
 			);
 			mainGroup = C4D78250D25BC08BB30AEC4E;
 			minimizedProjectReferenceProxies = 1;
@@ -286,7 +299,17 @@
 			buildActionMask = 2147483647;
 			files = (
 				3D58C53D624C30AB09E50C44 /* Assets.xcassets in Resources */,
+				26E732348E4D8A32E5FA648F /* InfoPlist.xcstrings in Resources */,
+				D3763733F027396B742BCD98 /* Localizable.xcstrings in Resources */,
 				F38B2045733BA0CC3E3A91AB /* (null) in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		72CF70CD3D203826A2AA821A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D5A9DE5336FB5832E13370CA /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -300,6 +323,7 @@
 				A32529CB2CE7D236AF4F3BB5 /* ContentView.swift in Sources */,
 				BB67C1B5E30ECBCA8BEDA8F4 /* ImportServer.swift in Sources */,
 				0208D3449FCE5AA1E14BF917 /* ImportView.swift in Sources */,
+				200EAAB91E9E37F25186040F /* Keychain.swift in Sources */,
 				CB471EDB4823820418A1AF59 /* String+ArrayConversion.swift in Sources */,
 				3C249B5BC6BF3C385B837F31 /* TVGuardApp.swift in Sources */,
 				5B04D3A8B7A59083BD03F77A /* TunnelConfiguration+WgQuickConfig.swift in Sources */,
@@ -319,6 +343,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				72B56AE12D4D21373E2A49F3 /* Keychain.swift in Sources */,
 				4868B308527737BA3201E93C /* PacketTunnelProvider.swift in Sources */,
 				445CA5709AD87BDC492388E5 /* String+ArrayConversion.swift in Sources */,
 				FB2509796652DB300A8A0D60 /* TunnelConfiguration+WgQuickConfig.swift in Sources */,
@@ -396,12 +421,14 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
 				TVOS_DEPLOYMENT_TARGET = 17.0;
@@ -496,6 +523,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -503,6 +531,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = appletvos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TVOS_DEPLOYMENT_TARGET = 17.0;

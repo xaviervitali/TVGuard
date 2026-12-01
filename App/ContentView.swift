@@ -6,20 +6,33 @@ struct ContentView: View {
     @State private var showingImport = false
     @State private var pendingDelete: NETunnelProviderManager?
 
+    private var isEmpty: Bool { model.demoProfiles == nil && model.managers.isEmpty }
+
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    ForEach(model.managers, id: \.self) { manager in
-                        ProfileRow(manager: manager, tick: model.statusTick) {
-                            Task { await model.toggle(manager) }
+                    if let demo = model.demoProfiles {
+                        ForEach(demo) { profile in
+                            ProfileRow(name: profile.name, server: profile.server, status: profile.status) {}
                         }
-                        .contextMenu {
-                            Button("Delete", role: .destructive) { pendingDelete = manager }
+                    } else {
+                        ForEach(model.managers, id: \.self) { manager in
+                            ProfileRow(
+                                name: manager.localizedDescription ?? "VPN",
+                                server: manager.protocolConfiguration?.serverAddress ?? "",
+                                status: manager.connection.status
+                            ) {
+                                Task { await model.toggle(manager) }
+                            }
+                            .id("\(ObjectIdentifier(manager))-\(model.statusTick)")
+                            .contextMenu {
+                                Button("Delete", role: .destructive) { pendingDelete = manager }
+                            }
                         }
                     }
                 } footer: {
-                    if !model.managers.isEmpty {
+                    if !isEmpty {
                         Text("Select a profile to connect or disconnect. Press and hold to delete it.")
                     }
                 }
@@ -33,7 +46,7 @@ struct ContentView: View {
                 }
             }
             .overlay {
-                if model.managers.isEmpty {
+                if isEmpty {
                     ContentUnavailableView(
                         "No VPN profile",
                         systemImage: "lock.shield",
@@ -44,11 +57,14 @@ struct ContentView: View {
             }
             .navigationTitle("TVGuard")
         }
+        .onAppear {
+            if ProcessInfo.processInfo.arguments.contains("-TVGuardDemoImport") { showingImport = true }
+        }
         .sheet(isPresented: $showingImport) {
             ImportView()
         }
         .confirmationDialog(
-            "Delete \(pendingDelete?.localizedDescription ?? "this profile")?",
+            "Delete \(pendingDelete?.localizedDescription ?? String(localized: "this profile"))?",
             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
             titleVisibility: .visible
         ) {
@@ -69,29 +85,44 @@ struct ContentView: View {
 }
 
 private struct ProfileRow: View {
-    let manager: NETunnelProviderManager
-    let tick: Int
+    let name: String
+    let server: String
+    let status: NEVPNStatus
     let action: () -> Void
 
     var body: some View {
-        let status = manager.connection.status
         Button(action: action) {
-            HStack(spacing: 24) {
-                Image(systemName: status == .connected ? "lock.shield.fill" : "lock.shield")
-                    .foregroundStyle(status == .connected ? .green : .secondary)
-                    .font(.title2)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(manager.localizedDescription ?? "VPN")
-                    Text(manager.protocolConfiguration?.serverAddress ?? "")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                Text(status.label)
-                    .font(.callout)
-                    .foregroundStyle(status == .connected ? .green : .secondary)
-            }
+            ProfileRowLabel(name: name, server: server, status: status)
         }
-        .id(tick)
+    }
+}
+
+/// Row content; reads focus so the "connected" green stays readable on the white focus background.
+private struct ProfileRowLabel: View {
+    let name: String
+    let server: String
+    let status: NEVPNStatus
+    @Environment(\.isFocused) private var isFocused
+
+    private var accent: Color {
+        isFocused ? Color(red: 0.05, green: 0.55, blue: 0.25) : .green
+    }
+
+    var body: some View {
+        HStack(spacing: 24) {
+            Image(systemName: status == .connected ? "lock.shield.fill" : "lock.shield")
+                .foregroundStyle(status == .connected ? accent : .secondary)
+                .font(.title2)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: name)
+                Text(verbatim: server)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(verbatim: status.label)
+                .font(.callout)
+                .foregroundStyle(status == .connected ? accent : .secondary)
+        }
     }
 }

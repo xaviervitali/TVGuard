@@ -1,0 +1,26 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "CFBundleDisplayName": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TVGuard"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TVGuard ouvre une petite page web sur votre réseau local pour que vous puissiez envoyer des fichiers de configuration VPN depuis votre téléphone ou votre ordinateur."
+          }
+        }
+      }
+    }
+  }
+}

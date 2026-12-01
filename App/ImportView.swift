@@ -23,30 +23,34 @@ struct ImportView: View {
                         Image(uiImage: qr)
                             .interpolation(.none)
                             .resizable()
-                            .frame(width: 360, height: 360)
+                            .frame(width: 320, height: 320)
                             .padding(20)
                             .background(.white, in: RoundedRectangle(cornerRadius: 20))
                     }
                     VStack(alignment: .leading, spacing: 20) {
                         Text("1. Scan the code with your phone, or open this address in a browser on the same network:")
-                        Text(url)
+                        Text(verbatim: url)
                             .font(.title3.monospaced())
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
                             .foregroundStyle(.tint)
                         Text("2. Pick your WireGuard .conf file and press Send.")
                         Text("Keep this screen open until the file arrives.")
                             .foregroundStyle(.secondary)
                     }
-                    .frame(maxWidth: 800, alignment: .leading)
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(width: 620, alignment: .leading)
                 }
             } else if let startError {
-                Text(startError).foregroundStyle(.red)
+                Text(verbatim: startError).foregroundStyle(.red)
             } else {
                 ProgressView()
             }
 
             if !received.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(received, id: \.self) { Text($0) }
+                    ForEach(received, id: \.self) { Text(verbatim: $0) }
                 }
                 .font(.callout)
             }
@@ -63,7 +67,7 @@ struct ImportView: View {
             do {
                 let config = try ImportedConfig(fileName: name, text: text)
                 try await model.add(config)
-                received.append("✓ \(config.name) added")
+                received.append(String(localized: "✓ \(config.name) added"))
                 return nil
             } catch {
                 let message = error.localizedDescription
@@ -74,12 +78,12 @@ struct ImportView: View {
         do {
             try server.start()
             guard let ip = LocalAddress.ipv4() else {
-                startError = "The Apple TV is not connected to a local network."
+                startError = String(localized: "The Apple TV is not connected to a local network.")
                 return
             }
-            url = "http://\(ip):\(server.port)"
+            url = model.demoProfiles != nil ? "http://192.168.1.42:8080" : "http://\(ip):\(server.port)"
         } catch {
-            startError = "Could not start the import page: \(error.localizedDescription)"
+            startError = String(localized: "Could not start the import page: \(error.localizedDescription)")
         }
     }
 
