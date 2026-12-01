@@ -1,0 +1,7 @@
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.tmp/
+Vendor/wireguard-apple/Sources/WireGuardKitGo/out/
+27.*/

@@ -1,0 +1,84 @@
+name: TVGuard
+options:
+  bundleIdPrefix: com.xaviervitali
+  deploymentTarget:
+    tvOS: "17.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    DEVELOPMENT_TEAM: 225PH672YX
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+packages:
+  WireGuardKit:
+    path: Vendor/wireguard-apple
+
+targets:
+  # Builds libwg-go.a (wireguard-go) for the current platform/archs with `make`.
+  WireGuardGoBridge:
+    type: ""
+    platform: tvOS
+    legacy:
+      toolPath: /usr/bin/make
+      arguments: $(ACTION)
+      workingDirectory: Vendor/wireguard-apple/Sources/WireGuardKitGo
+      passSettings: true
+
+  TVGuard:
+    type: application
+    platform: tvOS
+    sources:
+      - App
+      - Shared
+    dependencies:
+      - target: WireGuardGoBridge
+        link: false
+      - package: WireGuardKit
+      - target: PacketTunnel
+        embed: true
+    entitlements:
+      path: App/TVGuard.entitlements
+      properties:
+        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: TVGuard
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arm64]
+        NSLocalNetworkUsageDescription: TVGuard opens a small web page on your local network so you can send VPN configuration files from your phone or computer.
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xaviervitali.TVGuard
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
+
+  PacketTunnel:
+    type: app-extension
+    platform: tvOS
+    sources:
+      - Extension
+      - Shared
+    dependencies:
+      - target: WireGuardGoBridge
+        link: false
+      - package: WireGuardKit
+    entitlements:
+      path: Extension/PacketTunnel.entitlements
+      properties:
+        com.apple.developer.networking.networkextension: [packet-tunnel-provider]
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: TVGuard Tunnel
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.networkextension.packet-tunnel
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.xaviervitali.TVGuard.PacketTunnel

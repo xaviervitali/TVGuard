@@ -1,0 +1,631 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0208D3449FCE5AA1E14BF917 /* ImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF71F8FF13E82648AC3DC49 /* ImportView.swift */; };
+		3C249B5BC6BF3C385B837F31 /* TVGuardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FDE9D7DA22A5594ACD1369A /* TVGuardApp.swift */; };
+		3D58C53D624C30AB09E50C44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8B84067EF55902C2ABA3B2B8 /* Assets.xcassets */; };
+		445CA5709AD87BDC492388E5 /* String+ArrayConversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECA5691BE8E48F79E1528D4 /* String+ArrayConversion.swift */; };
+		4868B308527737BA3201E93C /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C69E4C9D00DEBCEF715ED48E /* PacketTunnelProvider.swift */; };
+		5777A5147EC712E302B266AE /* VPNProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A60EC0224FDA1A2ED7AE8A /* VPNProfile.swift */; };
+		5B04D3A8B7A59083BD03F77A /* TunnelConfiguration+WgQuickConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41153A86F6C838FB2FA0AC68 /* TunnelConfiguration+WgQuickConfig.swift */; };
+		65F040EAA7FE3DA7D6EF71FE /* VPNProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A60EC0224FDA1A2ED7AE8A /* VPNProfile.swift */; };
+		8562ED1839A2DF093FAD188A /* TunnelsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA42552B2DEA674BEB57E19A /* TunnelsModel.swift */; };
+		9391887C8837F6ACF7DA3D3F /* WireGuardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4147BB891D3CA8EF741502DD /* WireGuardKit */; };
+		97E67342D109AAE0EA996C21 /* WireGuardKit in Frameworks */ = {isa = PBXBuildFile; productRef = 521F3F71A348FA65F90C4DD6 /* WireGuardKit */; };
+		A32529CB2CE7D236AF4F3BB5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35717A41F0FF5E43ED3FD127 /* ContentView.swift */; };
+		BB67C1B5E30ECBCA8BEDA8F4 /* ImportServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354EA9CB8044872FA8FAF0A3 /* ImportServer.swift */; };
+		CB471EDB4823820418A1AF59 /* String+ArrayConversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ECA5691BE8E48F79E1528D4 /* String+ArrayConversion.swift */; };
+		E9C94E320FD097EB4CE7298E /* PacketTunnel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 7E36593DF4C5C35C93E406F1 /* PacketTunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F38B2045733BA0CC3E3A91AB /* (null) in Resources */ = {isa = PBXBuildFile; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		FB2509796652DB300A8A0D60 /* TunnelConfiguration+WgQuickConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41153A86F6C838FB2FA0AC68 /* TunnelConfiguration+WgQuickConfig.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		359318E40312EE9FE2717101 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 94A669A2875451884B993BAE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CD00CBF8F2D5A9D0BE869E53;
+			remoteInfo = WireGuardGoBridge;
+		};
+		E4AE632FB5A5170AE2E00E4F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 94A669A2875451884B993BAE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1A57B4C8409BD6F3CE9FA15F;
+			remoteInfo = PacketTunnel;
+		};
+		E8DCF6FDC14863A4523D9352 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 94A669A2875451884B993BAE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CD00CBF8F2D5A9D0BE869E53;
+			remoteInfo = WireGuardGoBridge;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4BD21135336FB199A2274C66 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E9C94E320FD097EB4CE7298E /* PacketTunnel.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1FDE9D7DA22A5594ACD1369A /* TVGuardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TVGuardApp.swift; sourceTree = "<group>"; };
+		29F4F2E06CFF4982A067D31A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		354EA9CB8044872FA8FAF0A3 /* ImportServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportServer.swift; sourceTree = "<group>"; };
+		35717A41F0FF5E43ED3FD127 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3676AFEA7770BB9445287077 /* TVGuard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TVGuard.entitlements; sourceTree = "<group>"; };
+		41153A86F6C838FB2FA0AC68 /* TunnelConfiguration+WgQuickConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TunnelConfiguration+WgQuickConfig.swift"; sourceTree = "<group>"; };
+		4ECA5691BE8E48F79E1528D4 /* String+ArrayConversion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+ArrayConversion.swift"; sourceTree = "<group>"; };
+		62A60EC0224FDA1A2ED7AE8A /* VPNProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VPNProfile.swift; sourceTree = "<group>"; };
+		77AA90871F6AAA85E114F61D /* wireguard-apple */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "wireguard-apple"; path = "Vendor/wireguard-apple"; sourceTree = SOURCE_ROOT; };
+		7E36593DF4C5C35C93E406F1 /* PacketTunnel.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PacketTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7EFF5A04B8042039686AC66B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8B84067EF55902C2ABA3B2B8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9AF71F8FF13E82648AC3DC49 /* ImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportView.swift; sourceTree = "<group>"; };
+		A37C3DFD94D82D20A7970A7C /* PacketTunnel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PacketTunnel.entitlements; sourceTree = "<group>"; };
+		AA42552B2DEA674BEB57E19A /* TunnelsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunnelsModel.swift; sourceTree = "<group>"; };
+		B4FE41D123819AE669CF4086 /* TVGuard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TVGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C69E4C9D00DEBCEF715ED48E /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnelProvider.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6AF93206F74165305B871656 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9391887C8837F6ACF7DA3D3F /* WireGuardKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9544576E0C204A56A3DCACF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97E67342D109AAE0EA996C21 /* WireGuardKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		17661DEF0605D415D717BC7B /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				77AA90871F6AAA85E114F61D /* wireguard-apple */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		89637D01BA8F08B91A3509CC /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				29F4F2E06CFF4982A067D31A /* Info.plist */,
+				A37C3DFD94D82D20A7970A7C /* PacketTunnel.entitlements */,
+				C69E4C9D00DEBCEF715ED48E /* PacketTunnelProvider.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		AE9AFEB17BEE7B8A15414420 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7E36593DF4C5C35C93E406F1 /* PacketTunnel.appex */,
+				B4FE41D123819AE669CF4086 /* TVGuard.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C3EE8AECEF8101B726D0AEA9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				4ECA5691BE8E48F79E1528D4 /* String+ArrayConversion.swift */,
+				41153A86F6C838FB2FA0AC68 /* TunnelConfiguration+WgQuickConfig.swift */,
+				62A60EC0224FDA1A2ED7AE8A /* VPNProfile.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C4D78250D25BC08BB30AEC4E = {
+			isa = PBXGroup;
+			children = (
+				E9F621E7026011D85F46A3FA /* App */,
+				89637D01BA8F08B91A3509CC /* Extension */,
+				17661DEF0605D415D717BC7B /* Packages */,
+				C3EE8AECEF8101B726D0AEA9 /* Shared */,
+				AE9AFEB17BEE7B8A15414420 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E9F621E7026011D85F46A3FA /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8B84067EF55902C2ABA3B2B8 /* Assets.xcassets */,
+				35717A41F0FF5E43ED3FD127 /* ContentView.swift */,
+				354EA9CB8044872FA8FAF0A3 /* ImportServer.swift */,
+				9AF71F8FF13E82648AC3DC49 /* ImportView.swift */,
+				7EFF5A04B8042039686AC66B /* Info.plist */,
+				AA42552B2DEA674BEB57E19A /* TunnelsModel.swift */,
+				3676AFEA7770BB9445287077 /* TVGuard.entitlements */,
+				1FDE9D7DA22A5594ACD1369A /* TVGuardApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXLegacyTarget section */
+		CD00CBF8F2D5A9D0BE869E53 /* WireGuardGoBridge */ = {
+			isa = PBXLegacyTarget;
+			buildArgumentsString = "$(ACTION)";
+			buildConfigurationList = 41239186DA923782F6F41D22 /* Build configuration list for PBXLegacyTarget "WireGuardGoBridge" */;
+			buildPhases = (
+				5F93C34A4F62AD9CAAFAF84A /* Sources */,
+			);
+			buildToolPath = /usr/bin/make;
+			buildWorkingDirectory = "Vendor/wireguard-apple/Sources/WireGuardKitGo";
+			dependencies = (
+			);
+			name = WireGuardGoBridge;
+			packageProductDependencies = (
+			);
+			passBuildSettingsInEnvironment = 1;
+			productName = WireGuardGoBridge;
+		};
+/* End PBXLegacyTarget section */
+
+/* Begin PBXNativeTarget section */
+		1A57B4C8409BD6F3CE9FA15F /* PacketTunnel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4A103865C5068D52712A9330 /* Build configuration list for PBXNativeTarget "PacketTunnel" */;
+			buildPhases = (
+				7B89E7947BBCC83CE44E3BF5 /* Sources */,
+				E9544576E0C204A56A3DCACF /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				902053F36C2448A020357A9A /* PBXTargetDependency */,
+			);
+			name = PacketTunnel;
+			packageProductDependencies = (
+				521F3F71A348FA65F90C4DD6 /* WireGuardKit */,
+			);
+			productName = PacketTunnel;
+			productReference = 7E36593DF4C5C35C93E406F1 /* PacketTunnel.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7E0B634D19E43C5EF79EAE22 /* TVGuard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6CE0B4CDF4A7168AA02A2F0D /* Build configuration list for PBXNativeTarget "TVGuard" */;
+			buildPhases = (
+				39977F12349373274CF3A2C5 /* Sources */,
+				17D0310EAFDB084DB2C483E8 /* Resources */,
+				6AF93206F74165305B871656 /* Frameworks */,
+				4BD21135336FB199A2274C66 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EF579D98949890A6492A71BE /* PBXTargetDependency */,
+				2ABCD92D270FA7C3DB56869A /* PBXTargetDependency */,
+			);
+			name = TVGuard;
+			packageProductDependencies = (
+				4147BB891D3CA8EF741502DD /* WireGuardKit */,
+			);
+			productName = TVGuard;
+			productReference = B4FE41D123819AE669CF4086 /* TVGuard.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		94A669A2875451884B993BAE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1A57B4C8409BD6F3CE9FA15F = {
+						DevelopmentTeam = 225PH672YX;
+						ProvisioningStyle = Automatic;
+					};
+					7E0B634D19E43C5EF79EAE22 = {
+						DevelopmentTeam = 225PH672YX;
+						ProvisioningStyle = Automatic;
+					};
+					CD00CBF8F2D5A9D0BE869E53 = {
+						DevelopmentTeam = 225PH672YX;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 1FB3A3801FC154F19C6C20FE /* Build configuration list for PBXProject "TVGuard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C4D78250D25BC08BB30AEC4E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D0F5072F65E6D005032AD484 /* XCLocalSwiftPackageReference "Vendor/wireguard-apple" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AE9AFEB17BEE7B8A15414420 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CD00CBF8F2D5A9D0BE869E53 /* WireGuardGoBridge */,
+				7E0B634D19E43C5EF79EAE22 /* TVGuard */,
+				1A57B4C8409BD6F3CE9FA15F /* PacketTunnel */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		17D0310EAFDB084DB2C483E8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3D58C53D624C30AB09E50C44 /* Assets.xcassets in Resources */,
+				F38B2045733BA0CC3E3A91AB /* (null) in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		39977F12349373274CF3A2C5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A32529CB2CE7D236AF4F3BB5 /* ContentView.swift in Sources */,
+				BB67C1B5E30ECBCA8BEDA8F4 /* ImportServer.swift in Sources */,
+				0208D3449FCE5AA1E14BF917 /* ImportView.swift in Sources */,
+				CB471EDB4823820418A1AF59 /* String+ArrayConversion.swift in Sources */,
+				3C249B5BC6BF3C385B837F31 /* TVGuardApp.swift in Sources */,
+				5B04D3A8B7A59083BD03F77A /* TunnelConfiguration+WgQuickConfig.swift in Sources */,
+				8562ED1839A2DF093FAD188A /* TunnelsModel.swift in Sources */,
+				5777A5147EC712E302B266AE /* VPNProfile.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F93C34A4F62AD9CAAFAF84A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B89E7947BBCC83CE44E3BF5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4868B308527737BA3201E93C /* PacketTunnelProvider.swift in Sources */,
+				445CA5709AD87BDC492388E5 /* String+ArrayConversion.swift in Sources */,
+				FB2509796652DB300A8A0D60 /* TunnelConfiguration+WgQuickConfig.swift in Sources */,
+				65F040EAA7FE3DA7D6EF71FE /* VPNProfile.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2ABCD92D270FA7C3DB56869A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1A57B4C8409BD6F3CE9FA15F /* PacketTunnel */;
+			targetProxy = E4AE632FB5A5170AE2E00E4F /* PBXContainerItemProxy */;
+		};
+		902053F36C2448A020357A9A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CD00CBF8F2D5A9D0BE869E53 /* WireGuardGoBridge */;
+			targetProxy = E8DCF6FDC14863A4523D9352 /* PBXContainerItemProxy */;
+		};
+		EF579D98949890A6492A71BE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CD00CBF8F2D5A9D0BE869E53 /* WireGuardGoBridge */;
+			targetProxy = 359318E40312EE9FE2717101 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00EB35378E37EB8466EB9BD5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 225PH672YX;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		18524DAAA4799754DF59DE4F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/PacketTunnel.entitlements;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.TVGuard.PacketTunnel;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		642915D4E0F41B7531AE3C11 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = App/TVGuard.entitlements;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.TVGuard;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		95DDE9057D6A9DDF5026DEA1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 225PH672YX;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		A7FD21B663DDB5D7DDE9B5C0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/PacketTunnel.entitlements;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.TVGuard.PacketTunnel;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		B2448D4926F5AF240502AE70 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.WireGuardGoBridge;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		B27C320AE7D31635D455369B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_ENTITLEMENTS = App/TVGuard.entitlements;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.TVGuard;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		DA3313FAE16CE2DAACB8662D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.xaviervitali.WireGuardGoBridge;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1FB3A3801FC154F19C6C20FE /* Build configuration list for PBXProject "TVGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				95DDE9057D6A9DDF5026DEA1 /* Debug */,
+				00EB35378E37EB8466EB9BD5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		41239186DA923782F6F41D22 /* Build configuration list for PBXLegacyTarget "WireGuardGoBridge" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA3313FAE16CE2DAACB8662D /* Debug */,
+				B2448D4926F5AF240502AE70 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4A103865C5068D52712A9330 /* Build configuration list for PBXNativeTarget "PacketTunnel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18524DAAA4799754DF59DE4F /* Debug */,
+				A7FD21B663DDB5D7DDE9B5C0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6CE0B4CDF4A7168AA02A2F0D /* Build configuration list for PBXNativeTarget "TVGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B27C320AE7D31635D455369B /* Debug */,
+				642915D4E0F41B7531AE3C11 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D0F5072F65E6D005032AD484 /* XCLocalSwiftPackageReference "Vendor/wireguard-apple" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Vendor/wireguard-apple";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4147BB891D3CA8EF741502DD /* WireGuardKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WireGuardKit;
+		};
+		521F3F71A348FA65F90C4DD6 /* WireGuardKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WireGuardKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 94A669A2875451884B993BAE /* Project object */;
+}
