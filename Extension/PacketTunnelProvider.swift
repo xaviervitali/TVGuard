@@ -3,7 +3,7 @@ import NetworkExtension
 import os
 import WireGuardKit
 
-private let log = Logger(subsystem: "com.xaviervitali.TVGuard", category: "tunnel")
+private let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "TVGuard", category: "tunnel")
 
 enum TunnelError: LocalizedError {
     case missingConfiguration

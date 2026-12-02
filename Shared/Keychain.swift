@@ -5,7 +5,7 @@ import Security
 /// The app and the tunnel extension share the `keychain-access-groups` entitlement,
 /// whose first group is the default, so both can read the same items.
 enum Keychain {
-    private static let service = "com.xaviervitali.TVGuard.config"
+    private static let service = "TVGuard.config"
 
     /// Saves `text` and returns a persistent reference to it (stored in the VPN profile).
     static func save(_ text: String) throws -> Data {

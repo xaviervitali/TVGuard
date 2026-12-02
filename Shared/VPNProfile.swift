@@ -72,7 +72,8 @@ struct ImportedConfig {
 }
 
 extension NETunnelProviderProtocol {
-    static let extensionBundleID = "com.xaviervitali.TVGuard.PacketTunnel"
+    /// The tunnel extension is embedded in the app with the app's bundle ID plus ".PacketTunnel".
+    static let extensionBundleID = (Bundle.main.bundleIdentifier ?? "") + ".PacketTunnel"
 
     /// Builds a protocol for `imported`, storing its text in the Keychain.
     convenience init(imported: ImportedConfig, serverAddress: String) throws {
